@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  .pwa-guide-container {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    max-width: 500px;
+    margin: 20px auto;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    color: #333;
+  }
+  .pwa-guide-header {
+    background: #f8f9fa;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #eaeaea;
+  }
+  .pwa-guide-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  
+  /* Стилі для блоку месенджерів */
+  .pwa-alert {
+    background: #f4f9ff;
+    padding: 20px;
+    border-left: 4px solid #0088cc;
+    border-bottom: 1px solid #eaeaea;
+  }
+  .pwa-alert-title {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #006699;
+    margin-bottom: 12px;
+  }
+  .pwa-alert-title svg {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    fill: #0088cc;
+  }
+  .pwa-alert-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #444;
+  }
+  .pwa-alert-text ul {
+    margin: 10px 0 0 0;
+    padding-left: 20px;
+  }
+  .pwa-alert-text li {
+    margin-bottom: 8px;
+  }
+
+  .pwa-device-section {
+    padding: 20px;
+    border-bottom: 1px solid #eaeaea;
+  }
+  .pwa-device-section:last-child {
+    border-bottom: none;
+  }
+  .pwa-device-title {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .pwa-device-title svg {
+    margin-right: 10px;
+    width: 24px;
+    height: 24px;
+  }
+  .pwa-instructions {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.6;
+    font-size: 15px;
+    color: #555;
+  }
+  .pwa-instructions li {
+    margin-bottom: 12px;
+  }
+  .pwa-instructions li:last-child {
+    margin-bottom: 0;
+  }
+  .pwa-icon-inline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    background: #f1f1f1;
+    border-radius: 6px;
+    padding: 4px;
+    margin: 0 4px;
+  }
+  .pwa-icon-inline svg {
+    width: 18px;
+    height: 18px;
+  }
+  /* Кольори брендів */
+  .color-apple { fill: #000; }
+  .color-android { fill: #3DDC84; }
+  .color-safari-blue { stroke: #007AFF; }
+  .color-chrome-gray { fill: #5F6368; }
+</style>
+</head>
+<body>
+
+<div class="pwa-guide-container">
+  <div class="pwa-guide-header">
+    <h2>Як встановити додаток 📱</h2>
+  </div>
+
+  <div class="pwa-alert">
+    <div class="pwa-alert-title">
+      <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      Відкрито у месенджері?
+    </div>
+    <div class="pwa-alert-text">
+      Внутрішні браузери (Telegram, Viber, Instagram) не підтримують встановлення. Спочатку перейдіть у звичайний браузер:
+      <ul>
+        <li><strong>iOS (iPhone):</strong> Натисніть значок компаса 
+          <span class="pwa-icon-inline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+          </span> 
+          у правому нижньому куті екрана.
+        </li>
+        <li><strong>Android:</strong> Натисніть три крапки 
+          <span class="pwa-icon-inline">
+            <svg class="color-chrome-gray" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          </span> 
+          у правому верхньому куті та виберіть <strong>«Відкрити у браузері»</strong> (Chrome).
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pwa-device-section">
+    <div class="pwa-device-title">
+      <svg class="color-apple" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+      Встановлення на iOS
+    </div>
+    <ol class="pwa-instructions">
+      <li>Відкрийте цей сайт у браузері <strong>Safari</strong>.</li>
+      <li>Натисніть кнопку <strong>«Поділитися»</strong> 
+        <span class="pwa-icon-inline">
+          <svg class="color-safari-blue" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+            <polyline points="16 6 12 2 8 6"></polyline>
+            <line x1="12" y1="2" x2="12" y2="15"></line>
+          </svg>
+        </span> 
+      внизу екрана.</li>
+      <li>Прокрутіть меню вниз і виберіть <strong>«На початковий екран»</strong> 
+        <span class="pwa-icon-inline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+        </span>.
+      </li>
+      <li>Натисніть кнопку <strong>«Додати»</strong> у правому верхньому куті.</li>
+    </ol>
+  </div>
+
+  <div class="pwa-device-section">
+    <div class="pwa-device-title">
+      <svg class="color-android" viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.28-.56-.38-.85-.22-.31.16-.42.54-.26.85l1.84 3.18C2.7 11.41 0 15.65 0 20.6h24c0-4.95-2.7-9.19-6.4-11.12zM8.5 16.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm7 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+      Встановлення на Android
+    </div>
+    <ol class="pwa-instructions">
+      <li>Відкрийте цей сайт у браузері <strong>Google Chrome</strong>.</li>
+      <li>Натисніть на значок <strong>меню</strong> 
+        <span class="pwa-icon-inline">
+          <svg class="color-chrome-gray" viewBox="0 0 24 24">
+            <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+          </svg>
+        </span> 
+      (три крапки) у правому верхньому куті.</li>
+      <li>Виберіть пункт <strong>«Додати на головний екран»</strong> 
+        <span class="pwa-icon-inline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+        </span>.
+      </li>
+      <li>Підтвердьте дію, натиснувши <strong>«Встановити»</strong> або <strong>«Додати»</strong>.</li>
+    </ol>
+  </div>
+
+</div>
+
+</body>
+</html>
