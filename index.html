@@ -1,0 +1,552 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SkillHUB Assistant: інструкція</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Покрокова інструкція українською для застосунку SkillHUB Assistant + Academy для продавців Rozetka Харківського регіону: встановлення на iPhone та Android, вхід, пошук послуг, резерви, рейтинг, Академія, налаштування, Telegram-бот і розділ для адміністратора. Містить скріншоти екранів, кнопки навігації та поради.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap">
+<style>
+/* Ідея: довідник у стилі продукту — світлі сторінки, чорні заголовки, один зелений акцент (як у самому застосунку).
+   Ліворуч липкий зміст, праворуч розділи: текст + екран телефона. */
+:root{
+  --bg:#f3f5f4; --card:#ffffff; --fg:#0e1512; --muted:#5b6a64; --line:#e0e6e3;
+  --acc:#0fb57c; --acc-ink:#06543a; --acc-soft:#e3f6ee; --ink:#0e1512; --ink-fg:#ffffff;
+  --warn:#b45309; --warn-soft:#fdf1dd; --red:#d93636; --shot:#cfd8d4;
+  --f-head:'Manrope','Inter',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b100e; --card:#141b18; --fg:#eaf1ee; --muted:#93a59d; --line:#24302b;
+  --acc:#2fd69c; --acc-ink:#8ff0cc; --acc-soft:#10352a; --ink:#eaf1ee; --ink-fg:#0b100e;
+  --warn:#f2b45a; --warn-soft:#33260f; --red:#ff7b7b; --shot:#2b3832; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b100e; --card:#141b18; --fg:#eaf1ee; --muted:#93a59d; --line:#24302b;
+  --acc:#2fd69c; --acc-ink:#8ff0cc; --acc-soft:#10352a; --ink:#eaf1ee; --ink-fg:#0b100e;
+  --warn:#f2b45a; --warn-soft:#33260f; --red:#ff7b7b; --shot:#2b3832; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-head);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0 0 .9em}
+a{color:var(--acc-ink)}
+.wrap{max-width:1120px;margin:0 auto}
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:56px 0 40px}
+.hero .brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.hero .brand img{width:64px;height:64px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.hero .brand span{font-family:var(--f-head);font-weight:800;font-size:20px}
+.hero .brand small{display:block;font:500 13px var(--f-body);color:var(--muted)}
+.hero h1{font-size:clamp(32px,5.2vw,54px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:52ch;margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:12px;font:700 15px var(--f-body);text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--ink-fg)}
+.btn img{width:20px;height:20px}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.toc a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero-shots{display:flex;justify-content:center;gap:0;position:relative;min-height:420px}
+.hero-shots .phone{width:44%;position:absolute}
+.hero-shots .phone:nth-child(1){left:2%;top:34px;transform:rotate(-5deg)}
+.hero-shots .phone:nth-child(2){left:28%;top:0;z-index:2}
+.hero-shots .phone:nth-child(3){right:2%;top:34px;transform:rotate(5deg)}
+/* phone frame */
+.phone{margin:0;border-radius:26px;background:var(--card);border:6px solid var(--ink);box-shadow:0 14px 36px rgba(0,0,0,.16);overflow:hidden;line-height:0}
+.phone img{width:100%;height:auto;display:block;cursor:zoom-in}
+.phone.crop{border-radius:18px;border-width:4px}
+/* layout */
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;align-items:start}
+.toc{position:sticky;top:20px;padding:6px 0;font-size:14px}
+.toc b{display:block;font:700 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 10px}
+.toc a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--fg);border-left:3px solid transparent}
+.toc a:hover{background:var(--acc-soft)}
+.toc a.on{background:var(--acc-soft);border-left-color:var(--acc);font-weight:600}
+.chips{display:none}
+section{padding:54px 0 12px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0;padding-top:12px}
+.kicker{font:700 12px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.kicker img{width:20px;height:20px}
+section h2{font-size:clamp(26px,3.6vw,36px);font-weight:800;margin-bottom:14px}
+section h3{font-size:19px;font-weight:800;margin:26px 0 8px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:34px;align-items:start;margin-top:10px}
+.split.rev{grid-template-columns:270px minmax(0,1fr)}
+.split.rev .phone,.split.rev .shots{order:-1}
+.shots{display:flex;flex-direction:column;gap:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+.steps li{counter-increment:s;position:relative;padding:2px 0 14px 46px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--ink-fg);font:800 15px var(--f-head);display:grid;place-items:center}
+.steps li b{display:block}
+.note,.tip,.warn{border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15px}
+.tip{background:var(--acc-soft);color:var(--fg)}
+.tip::before{content:"Порада: ";font-weight:700;color:var(--acc-ink)}
+.note{background:var(--card);border:1px solid var(--line)}
+.warn{background:var(--warn-soft)}
+.warn::before{content:"Важливо: ";font-weight:700;color:var(--warn)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:16px 0}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.feat img.i{width:30px;height:30px;margin-bottom:8px}
+.feat b{display:block;margin-bottom:3px}
+.feat span{color:var(--muted);font-size:14px}
+.nav-demo{display:flex;justify-content:space-between;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 12px;max-width:430px;margin:14px 0}
+.nav-demo span{flex:1;text-align:center;font-size:12px;color:var(--muted);padding:4px 0;border-radius:999px}
+.nav-demo span b{display:block;font-size:19px;line-height:1.1;margin-bottom:2px}
+.nav-demo span.on{background:var(--acc-soft);color:var(--acc-ink);font-weight:700}
+/* tabs */
+.tabs{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin:8px 0 18px}
+.tab{border:0;background:transparent;color:var(--muted);font:700 15px var(--f-body);padding:10px 20px;border-radius:9px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--ink-fg)}
+.panel[hidden]{display:none}
+.install-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.install-grid .phone{line-height:0}
+.install-item h3{margin-top:0;font-size:17px}
+/* ach */
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0}
+.ach div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;font-size:13px;font-weight:600;line-height:1.3}
+.ach img{width:72px;height:72px;object-fit:contain;display:block;margin:0 auto 8px}
+.ach small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
+/* bot chat */
+.chat{background:#dfe9ee;border-radius:20px;padding:14px;max-width:340px;display:flex;flex-direction:column;gap:8px;font:14px/1.4 var(--f-body);color:#0e1512;border:6px solid var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chat{background:#1a2530;color:#eaf1ee}}
+:root[data-theme="dark"] .chat{background:#1a2530;color:#eaf1ee}
+.chat .h{font:700 13px var(--f-body);display:flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:1px solid rgba(0,0,0,.1)}
+.chat .h img{width:26px;height:26px;border-radius:50%}
+.m{padding:8px 11px;border-radius:14px;max-width:88%}
+.m.b{background:#fff;color:#0e1512;border-bottom-left-radius:4px;align-self:flex-start}
+.m.u{background:#cdeedb;color:#0e1512;border-bottom-right-radius:4px;align-self:flex-end}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:5px;max-width:88%}
+.kb i{font-style:normal;background:rgba(14,21,18,.12);border-radius:8px;text-align:center;padding:7px 4px;font-weight:600;font-size:13px}
+.kb i.full{grid-column:1/-1}
+.cap{font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:8px;text-align:center}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:700 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+code,kbd{font:600 13px ui-monospace,Menlo,Consolas,monospace;background:var(--acc-soft);padding:2px 7px;border-radius:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--acc-ink)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted)}
+footer{padding:50px 0 70px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+.top{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--ink-fg);border:0;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.top.show{opacity:1;pointer-events:auto}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.86);display:grid;place-items:center;z-index:50;padding:20px;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-height:92vh;max-width:min(94vw,560px);border-radius:18px}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:34px}
+  .hero-shots{min-height:360px;order:2}
+  .layout{grid-template-columns:1fr;gap:0}
+  .toc{display:none}
+  .chips{display:flex;gap:8px;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--bg);padding:10px 0;margin:0 -2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font:600 14px var(--f-body)}
+  .chip.on{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
+  .split,.split.rev{grid-template-columns:1fr}
+  .split .phone,.split .shots{max-width:300px;margin:0 auto}
+  .split.rev .phone,.split.rev .shots{order:0}
+  .install-grid{grid-template-columns:1fr}
+  html{scroll-padding-top:64px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="brand"><img src="ic/logo.webp" alt="Логотип SkillHUB"><span>SkillHUB<small>Assistant + Academy · Харківський регіон</small></span></div>
+      <h1>Усе для роботи в залі — <em>в одному застосунку</em></h1>
+      <p class="lead">Послуги й тарифи, резерви, рейтинг продавців, навчання та Telegram-бот. Тут розписано, як установити застосунок на телефон і як користуватись кожною функцією.</p>
+      <div class="cta">
+        <a class="btn primary" href="#install"><img src="ic/install.svg" alt="" style="filter:invert(1)">Встановити на телефон</a>
+        <a class="btn" href="#features">Що вміє застосунок</a>
+        <a class="btn" href="#bot">Telegram-бот</a>
+      </div>
+    </div>
+    <div class="hero-shots" aria-hidden="true">
+      <figure class="phone"><img src="img/search1.webp" alt=""></figure>
+      <figure class="phone"><img src="img/rating.webp" alt=""></figure>
+      <figure class="phone"><img src="img/reserves.webp" alt=""></figure>
+    </div>
+  </header>
+
+  <nav class="chips" aria-label="Розділи" id="chips"></nav>
+
+  <div class="layout">
+    <nav class="toc" id="toc" aria-label="Зміст">
+      <b>Зміст</b>
+      <a href="#start">Швидкий старт</a>
+      <a href="#install">1. Встановлення</a>
+      <a href="#login">2. Вхід</a>
+      <a href="#features">3. Навігація</a>
+      <a href="#search">Пошук</a>
+      <a href="#reserves">Резерви</a>
+      <a href="#skillhub">SkillHUB</a>
+      <a href="#rating">Рейтинг регіону</a>
+      <a href="#academy">Академія</a>
+      <a href="#options">Опції</a>
+      <a href="#whatsnew">Що нового</a>
+      <a href="#bot">Telegram-бот</a>
+      <a href="#admin">Для адміністратора</a>
+      <a href="#faq">Часті питання</a>
+    </nav>
+
+    <main>
+      <section id="start">
+        <div class="kicker">Швидкий старт</div>
+        <h2>П’ять хвилин від нуля до роботи</h2>
+        <p>Застосунок працює як звичайна програма на екрані телефона, але встановлюється без магазину застосунків. Оновлюється він сам, тому нічого перевстановлювати не потрібно.</p>
+        <div class="grid">
+          <div class="feat"><img class="i" src="ic/install.svg" alt=""><b>1. Встановіть</b><span>Додайте іконку на головний екран через Safari (iPhone) або Chrome (Android).</span></div>
+          <div class="feat"><img class="i" src="ic/settings.svg" alt=""><b>2. Увійдіть</b><span>Логін і пароль від керівника або код у Telegram-боті.</span></div>
+          <div class="feat"><img class="i" src="ic/statistics.svg" alt=""><b>3. Працюйте</b><span>Шукайте послуги, дивіться резерви, рейтинг і проходьте навчання.</span></div>
+        </div>
+      </section>
+
+      <section id="install">
+        <div class="kicker"><img src="ic/install.svg" alt="">Крок 1</div>
+        <h2>Як встановити застосунок на телефон</h2>
+        <p>Оберіть свій телефон. Скріншоти нижче взято з реальної інструкції, яку застосунок показує сам.</p>
+        <div class="tabs" role="tablist" aria-label="Тип телефона">
+          <button class="tab" role="tab" id="t-ios" aria-selected="true" aria-controls="p-ios">iPhone</button>
+          <button class="tab" role="tab" id="t-and" aria-selected="false" aria-controls="p-and" tabindex="-1">Android</button>
+        </div>
+
+        <div class="panel" id="p-ios" role="tabpanel" aria-labelledby="t-ios">
+          <div class="warn">На iPhone додати застосунок на екран можна лише через Safari. Chrome та вбудований браузер Telegram для цього не підходять.</div>
+          <div class="install-grid">
+            <div class="install-item"><figure class="phone crop"><img src="img/i1.webp" alt="Telegram: Відкрити в Safari"></figure><p class="cap">Крок 1. Посилання з Telegram відкрийте в Safari: іконка компаса внизу праворуч.</p></div>
+            <div class="install-item"><figure class="phone crop"><img src="img/i2.webp" alt="Safari: кнопка Поділитися"></figure><p class="cap">Крок 2. Внизу Safari натисніть «Поділитися» (квадрат зі стрілкою).</p></div>
+            <div class="install-item"><figure class="phone crop"><img src="img/i3.webp" alt="На екран Додому"></figure><p class="cap">Крок 3. Прокрутіть меню та оберіть «На екран “Додому”».</p></div>
+            <div class="install-item"><figure class="phone crop"><img src="img/i4.webp" alt="Готово"></figure><p class="cap">Кроки 4–5. Натисніть «Додати». Іконка SkillHUB з’явиться на головному екрані.</p></div>
+          </div>
+        </div>
+
+        <div class="panel" id="p-and" role="tabpanel" aria-labelledby="t-and" hidden>
+          <div class="install-grid">
+            <div class="install-item"><figure class="phone crop"><img src="img/a1.webp" alt="Telegram: Відкрити в Chrome"></figure><p class="cap">Крок 1. У Telegram натисніть три крапки вгорі та оберіть «Відкрити в Chrome».</p></div>
+            <div class="install-item"><figure class="phone crop"><img src="img/a2.webp" alt="Chrome: Установити застосунок"></figure><p class="cap">Крок 2. У Chrome відкрийте меню «⋮» та натисніть «Установити застосунок».</p></div>
+            <div class="install-item"><figure class="phone crop"><img src="img/a3.webp" alt="Підтвердження"></figure><p class="cap">Крок 3. У вікні запиту натисніть «Установити».</p></div>
+            <div class="install-item"><figure class="phone crop"><img src="img/a4.webp" alt="Готово"></figure><p class="cap">Крок 4. Іконка SkillHUB з’явиться на робочому столі.</p></div>
+          </div>
+        </div>
+        <div class="tip">Якщо ви відкрили застосунок із Telegram-бота й він показує інструкцію, скористайтеся кнопкою «Відкрити в браузері» на сторінці встановлення бота.</div>
+        <div class="note">Після першого входу з іконки на екрані застосунок запам’ятає, що він установлений, і більше не показуватиме інструкцію.</div>
+      </section>
+
+      <section id="login">
+        <div class="kicker">Крок 2</div>
+        <h2>Вхід в акаунт</h2>
+        <div class="split">
+          <div>
+            <p>Під час першого запуску застосунок попросить увійти. Є два способи.</p>
+            <h3>Через логін і пароль</h3>
+            <ol class="steps">
+              <li><b>Запитайте логін і пароль у керівника.</b>Вони однакові для всіх пристроїв одного співробітника.</li>
+              <li><b>Введіть їх у відповідні поля.</b>Позначка «Запам’ятати мене» залишить вас у застосунку надовго.</li>
+              <li><b>Натисніть «Увійти».</b>Відкриється головний екран із пошуком.</li>
+            </ol>
+            <h3>Через Telegram</h3>
+            <p>Натисніть «Вхід через Telegram» або відкрийте телеграм-бота й отримайте одноразовий код. Бот перевіряє, що ви є в робочій групі, тому стороннім людям код не видається.</p>
+            <div class="tip">Якщо вас вилучили з робочої групи, доступ до застосунку закривається автоматично.</div>
+          </div>
+          <figure class="phone"><img src="img/login.webp" alt="Екран входу"></figure>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="kicker">Крок 3</div>
+        <h2>Як усе влаштовано</h2>
+        <p>Унизу екрана завжди є панель із п’ятьма розділами. Це основна навігація, знайти будь-яку функцію можна за кілька дотиків.</p>
+        <div class="nav-demo" aria-label="Нижня панель навігації">
+          <span class="on"><b>🔎</b>Пошук</span><span><b>📦</b>Резерви</span><span><b>🧩</b>SkillHUB</span><span><b>🎓</b>Академія</span><span><b>⚙️</b>Опції</span>
+        </div>
+        <div class="grid">
+          <a class="feat" href="#search" style="text-decoration:none;color:inherit"><b>Пошук</b><span>Послуги, тарифи, коди, новини.</span></a>
+          <a class="feat" href="#reserves" style="text-decoration:none;color:inherit"><b>Резерви</b><span>Техніка, відкладена в магазині.</span></a>
+          <a class="feat" href="#skillhub" style="text-decoration:none;color:inherit"><b>SkillHUB</b><span>Меню функцій, рейтинг, обране.</span></a>
+          <a class="feat" href="#academy" style="text-decoration:none;color:inherit"><b>Академія</b><span>Курси, тести, ачівки.</span></a>
+          <a class="feat" href="#options" style="text-decoration:none;color:inherit"><b>Опції</b><span>Тема, текст, оновлення.</span></a>
+        </div>
+      </section>
+
+      <section id="search">
+        <div class="kicker"><img src="ic/discounting.svg" alt="">Розділ «Пошук»</div>
+        <h2>Знайти послугу за секунди</h2>
+        <div class="split">
+          <div>
+            <p>Почніть вводити назву техніки чи послуги: підказки з’являються вже після кількох літер. Пошук розуміє українську, російську та англійську назви, тому «настройка» та «налаштування» знайдуть одне й те саме.</p>
+            <ol class="steps">
+              <li><b>Введіть слово в рядок пошуку.</b>Серед підказок також можуть бути новини.</li>
+              <li><b>Оберіть потрібну послугу.</b>Відкриється її картка.</li>
+              <li><b>Подивіться пакети й код.</b>Код послуги копіюється одним дотиком по іконці поруч.</li>
+              <li><b>Введіть вартість техніки в поле ₴ та натисніть «ОК».</b>Застосунок підкаже відповідний пакет.</li>
+            </ol>
+            <div class="tip">Кнопка «Детальніше» під пакетом розгортає опис того, що входить у послугу. Скористайтеся нею, коли пояснюєте послугу покупцю.</div>
+            <p><b>Значок вгорі праворуч</b> відкриває швидкий доступ до обраних функцій. Налаштувати його можна в розділі «Опції».</p>
+          </div>
+          <div class="shots">
+            <figure class="phone"><img src="img/search1.webp" alt="Пошук: підказки"></figure>
+            <figure class="phone"><img src="img/service.webp" alt="Картка послуги"></figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="reserves">
+        <div class="kicker"><img src="ic/refresh-time.svg" alt="">Розділ «Резерви»</div>
+        <h2>Техніка, відкладена для покупців</h2>
+        <div class="split rev">
+          <figure class="phone"><img src="img/reserves.webp" alt="Активні резерви"></figure>
+          <div>
+            <p>Тут видно, що зараз відкладено у вашому магазині. Дані підтягуються з таблиці й оновлюються автоматично, час останнього оновлення написано під заголовком.</p>
+            <ol class="steps">
+              <li><b>Оберіть магазин зі списку.</b>Вибір запам’ятовується, наступного разу список відкриється вже для вашого магазину.</li>
+              <li><b>Перегляньте картки резервів.</b>У кожній: назва, категорія, кількість, продавець, код на сайті Rozetka та сума.</li>
+              <li><b>Скористайтеся пошуком (лупа).</b>Він шукає за назвою та категорією.</li>
+            </ol>
+            <p>Зверху показано загальну кількість штук і суму резервів вибраного магазину.</p>
+            <div class="note">Якщо дата оновлення стара, перевірте інтернет і натисніть «Оновити додаток і базу даних» в Опціях.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skillhub">
+        <div class="kicker"><img src="ic/settings.svg" alt="">Розділ «SkillHUB»</div>
+        <h2>Меню функцій і обране</h2>
+        <div class="split">
+          <div>
+            <p>Це головне меню застосунку. У ньому зібрано кнопки, які налаштовує адміністратор у таблиці: калькулятори, форми, посилання, рейтинг і службові розділи.</p>
+            <div class="grid">
+              <div class="feat"><b>Додати в обране</b><span>Оберіть кнопки, які потрібні щодня, і вони завжди будуть під рукою.</span></div>
+              <div class="feat"><b>Новини</b><span>Останні новини регіону. Нові позначаються міткою.</span></div>
+              <div class="feat"><b>Що нового</b><span>Список змін застосунку.</span></div>
+              <div class="feat"><b>Зворотний зв’язок</b><span>Оцінити застосунок або запропонувати ідею.</span></div>
+            </div>
+            <p>Кнопка обраного працює в трьох режимах: <b>зверху</b> екрана, як <b>плаваюча кнопка</b>, або вимкнена. Режим обирається в «Опціях».</p>
+          </div>
+          <figure class="phone"><img src="img/skillhub.webp" alt="Меню SkillHUB"></figure>
+        </div>
+      </section>
+
+      <section id="rating">
+        <div class="kicker"><img src="ic/rating.svg" alt="">Рейтинг регіону</div>
+        <h2>Топ продавців і скільки лишилось до рекорду</h2>
+        <p>Відкривається кнопкою «Рейтинг ТОП продавців регіону» в меню SkillHUB. Результати згруповані за номінаціями (обіг, виконання плану, ефективність тощо), а місця позначені великими номерами.</p>
+        <div class="split">
+          <div>
+            <ol class="steps">
+              <li><b>Знайдіть свою номінацію.</b>Результат кожного учасника показано праворуч великими цифрами: у гривнях або у відсотках.</li>
+              <li><b>Торкніться будь-якого рядка.</b>Відкриється вікно з різницею. Для сум це гривні, для відсотків — відсотки.</li>
+              <li><b>Дивіться шкалу.</b>Вона показує, яку частину результату лідера ви вже виконали.</li>
+              <li><b>Торкніться мініатюри відзнаки.</b>Вона збільшиться й покаже опис.</li>
+            </ol>
+            <div class="tip">Якщо вашого результату немає в топі, вікно все одно покаже, скільки потрібно, щоб туди потрапити.</div>
+            <p>Кнопка <b>«Отримати звіт»</b> зберігає рейтинг у файл (PDF) або копіює його як зображення, щоб надіслати в месенджер без втрати якості.</p>
+          </div>
+          <div class="shots">
+            <figure class="phone"><img src="img/rating.webp" alt="Рейтинг"></figure>
+            <figure class="phone"><img src="img/gap.webp" alt="Скільки потрібно, щоб побити результат"></figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="academy">
+        <div class="kicker"><img src="ic/education.svg" alt="">Розділ «Академія»</div>
+        <h2>Навчання, тести та ачівки</h2>
+        <p>Академія — це ваш особистий кабінет навчання: курси, теорія, тести, результати та нагороди. Усі результати зберігаються, їх бачить і керівник.</p>
+        <div class="grid">
+          <div class="feat"><b>Курси</b><span>Призначені вам курси з теорією та терміном виконання.</span></div>
+          <div class="feat"><b>Тести</b><span>Запитання за курсом. Час і кількість спроб фіксуються.</span></div>
+          <div class="feat"><b>Статистика</b><span>Середній бал, кількість спроб, виконання у строк.</span></div>
+          <div class="feat"><b>Блиц</b><span>Швидкі міні-тести. Історія зберігається 40 днів.</span></div>
+        </div>
+        <h3>Ачівки</h3>
+        <p>За результати навчання присуджуються відзнаки. Торкніться ачівки — вона збільшиться й покаже, за що її отримано.</p>
+        <div class="ach">
+          <div><img src="ic/ach1.webp" alt="">«З першого разу»<small>Усі курси з першої спроби</small></div>
+          <div><img src="ic/ach2.webp" alt="">«На 100ку»<small>Усі курси на 100%</small></div>
+          <div><img src="ic/ach3.webp" alt="">«На 90»<small>Усі курси на 90%</small></div>
+          <div><img src="ic/ach4.webp" alt="">«На 80»<small>Усі курси на 80%</small></div>
+          <div><img src="ic/ach5.webp" alt="">«Найкращий середній бал»<small>Кращий бал регіону</small></div>
+          <div><img src="ic/ach6.webp" alt="">«Найменша кількість спроб»<small>Найменше спроб у регіоні</small></div>
+          <div><img src="ic/ach7.webp" alt="">«Супер швидкість»<small>Найменше часу на курси</small></div>
+          <div><img src="ic/ach8.webp" alt="">«Я все знаю»<small>Пройдено всі курси</small></div>
+          <div><img src="ic/ach10.webp" alt="">«До дедлайну»<small>Усі курси закрито вчасно</small></div>
+          <div><img src="ic/ach11.webp" alt="">«Завершено навчання»<small>Повністю завершено навчання</small></div>
+          <div><img src="ic/ach12.webp" alt="">«Бачу ціль — не бачу перешкод»<small>Найкраще виконання плану</small></div>
+        </div>
+        <div class="note">Ачівка «Читер» присуджується за порушення правил проходження тесту. Проходьте тести самостійно й без підказок.</div>
+      </section>
+
+      <section id="options">
+        <div class="kicker"><img src="ic/settings.svg" alt="">Розділ «Опції»</div>
+        <h2>Налаштуйте застосунок під себе</h2>
+        <div class="split rev">
+          <figure class="phone"><img src="img/settings.webp" alt="Налаштування"></figure>
+          <div>
+            <table>
+              <thead><tr><th>Параметр</th><th>Що робить</th></tr></thead>
+              <tbody>
+                <tr><td><b>Темна тема</b></td><td>Перемикає світлий і темний вигляд.</td></tr>
+                <tr><td><b>Візуальні ефекти</b></td><td>Сніжинки та інші анімації. Вимкніть, якщо телефон працює повільно.</td></tr>
+                <tr><td><b>Розмір тексту</b></td><td>Повзунок масштабує весь інтерфейс.</td></tr>
+                <tr><td><b>Оновити додаток і базу даних</b></td><td>Примусово завантажує свіжі файли й дані.</td></tr>
+                <tr><td><b>Показ обраного меню</b></td><td>Зверху, плаваюча кнопка або вимкнено.</td></tr>
+                <tr><td><b>Скинути налаштування</b></td><td>Повертає застосунок до заводського стану.</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:14px">Внизу екрана вказано версію застосунку. Її зручно називати, якщо потрібно повідомити про проблему.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="whatsnew">
+        <div class="kicker">Оновлення</div>
+        <h2>«Що нового»</h2>
+        <div class="split">
+          <div>
+            <p>Після кожного оновлення застосунок один раз сам покаже вікно зі списком змін. Це вікно також можна відкрити в будь-який момент із меню «Опції» або SkillHUB.</p>
+            <ul>
+              <li>Нові версії з’являються зверху, найсвіжіша має мітку «НОВЕ».</li>
+              <li>Під час першого запуску вікно не з’являється, щоб не заважати.</li>
+              <li>Ще є вікно «Новини» — це короткі повідомлення від керівника.</li>
+            </ul>
+          </div>
+          <div class="shots">
+            <figure class="phone"><img src="img/whatsnew.webp" alt="Що нового"></figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="bot">
+        <div class="kicker">Telegram</div>
+        <h2>Telegram-бот SkillHUB</h2>
+        <p>Бот видає код входу, нагадує про заявки та дає швидкий доступ до звітів. Нижче схематично показано його основні сценарії.</p>
+        <div class="pair" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start">
+          <div>
+            <div class="chat"><div class="h"><img src="ic/logo.webp" alt="">SkillHUB Bot</div>
+              <div class="m u">/start</div>
+              <div class="m b">Вітаю! Оберіть дію нижче.</div>
+              <div class="kb"><i>🔑 Код входу</i><i>📲 Встановити</i><i class="full">📋 Меню SkillHUB</i></div>
+            </div>
+            <p class="cap">Початок роботи: код входу, установка та меню.</p>
+          </div>
+          <div>
+            <div class="chat"><div class="h"><img src="ic/logo.webp" alt="">SkillHUB Bot</div>
+              <div class="m b">👥 <b>Звірка заявок</b><br>Заявок на зміну продавця: 2<br>Очікують виконання.</div>
+              <div class="kb"><i class="full">✅ Виконано</i></div>
+            </div>
+            <p class="cap">Звірка заявок: після зміни продавця натисніть «Виконано».</p>
+          </div>
+        </div>
+        <h3>Що вміє бот</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Команда</th><th>Призначення</th></tr></thead>
+          <tbody>
+            <tr><td><code>/start</code></td><td>Вхід, код авторизації, головні кнопки.</td></tr>
+            <tr><td><code>/menu</code></td><td>Міні-застосунок із плитками: резерви, заявки, звіти.</td></tr>
+            <tr><td><code>/install</code></td><td>Сторінка встановлення застосунку з кнопкою «Відкрити в браузері».</td></tr>
+            <tr><td><code>/sellers</code></td><td>Звірка заявок на зміну продавця.</td></tr>
+          </tbody></table></div>
+        <h3>Тільки для власника</h3>
+        <div class="grid">
+          <div class="feat"><b><code>/tests</code></b><span>Автотести таблиці: результат приходить у чат. Також щодня о 7:00.</span></div>
+          <div class="feat"><b><code>/post</code></b><span>Конструктор постів: текст, фото, відео, файл, кнопки-посилання.</span></div>
+        </div>
+        <div class="split">
+          <div>
+            <h3>Як створити пост</h3>
+            <ol class="steps">
+              <li><b>Надішліть <code>/post</code>.</b>Потім надішліть сам допис: текст із форматуванням, фото, відео, файл або GIF.</li>
+              <li><b>Додайте кнопки.</b>Рядок у форматі <code>Текст — https://посилання</code>. Кілька кнопок в одному ряду розділіть знаком <code>|</code>.</li>
+              <li><b>Оберіть, куди публікувати.</b>Список каналів і груп, де бот адміністратор, плюс «Мені (тест)» та авторизовані користувачі. Потрібний чат можна додати кнопкою «➕».</li>
+              <li><b>Перевірте перегляд і натисніть «🚀 Надіслати».</b>Опції: без звуку, закріпити, «Як стаття» (Telegraph).</li>
+            </ol>
+            <div class="note">Після скасування або відправки бот прибирає з чату всі службові повідомлення створення поста, лишається тільки підсумок.</div>
+          </div>
+          <div>
+            <div class="chat"><div class="h"><img src="ic/logo.webp" alt="">SkillHUB Bot</div>
+              <div class="m b">☝️ Так виглядатиме пост.<br>Оберіть, куди надіслати:</div>
+              <div class="kb" style="grid-template-columns:1fr"><i>✅ 🧪 Мені (тест)</i><i>⬜ 📢 Канал регіону</i><i>⬜ 💬 Робоча група</i><i>⬜ 📰 Як стаття (Telegraph)</i><i>🚀 Надіслати</i></div>
+            </div>
+            <p class="cap">Схематичне зображення вікна вибору адресатів.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin">
+        <div class="kicker">Для адміністратора</div>
+        <h2>Де що налаштовується в таблиці</h2>
+        <p>Весь вміст застосунку керується Google-таблицею SkillHUB. Нічого не потрібно змінювати в коді: достатньо внести дані в потрібні листи.</p>
+        <div class="tw"><table>
+          <thead><tr><th>Що змінити</th><th>Де</th></tr></thead>
+          <tbody>
+            <tr><td>«Що нового»</td><td>Лист «⚙️Управління таблицею»: колонка <b>H</b> — дата, <b>I</b> — версія, <b>J</b> — текст. Кожен рядок тексту стає окремим пунктом.</td></tr>
+            <tr><td>Каталог ачівок</td><td>Той самий лист, колонки <b>D:G</b> (номер, фото, назва, опис). Кількість рядків не обмежена.</td></tr>
+            <tr><td>Рейтинг регіону</td><td>Лист «Отримана статистика по співробітникам», колонки із заголовками «Період / Номінація / ПІБ / Магазин / Результат / Місце / Ачівка (рейтинг)».</td></tr>
+            <tr><td>Кнопки меню SkillHUB</td><td>Лист «Кнопки»: Emoji, Name, Description, Link.</td></tr>
+            <tr><td>Новини</td><td>Лист «Новини»: дата та текст.</td></tr>
+            <tr><td>Токен бота, чати звітів</td><td>Меню таблиці → «Прив’язка бота» (потрібен пароль). Секрети зберігаються тільки у властивостях скрипта.</td></tr>
+            <tr><td>Прискорення застосунку</td><td>Меню → «⚡ Прискорити застосунок» (один раз після публікації нової версії скрипта). Також ставить щоденний тригер автотестів.</td></tr>
+          </tbody></table></div>
+        <div class="warn">Токен бота та ключ бота нікому не передавайте й не вставляйте в код чи репозиторій. Якщо вони потрапили в чат або документ, відкличте токен командою <code>/revoke</code> у BotFather і створіть новий.</div>
+        <h3>Публікація нової версії скрипта</h3>
+        <ol class="steps">
+          <li><b>Вставте оновлений код</b> у редактор Apps Script (повна заміна вмісту файлу).</li>
+          <li><b>Розгорнути → Керування розгортаннями → Змінити → Нова версія → Розгорнути.</b></li>
+          <li><b>У таблиці натисніть «⚡ Прискорити застосунок».</b></li>
+          <li><b>Перевірте діагностику в застосунку:</b> номер версії скрипта має збігатися з очікуваним.</li>
+        </ol>
+      </section>
+
+      <section id="faq">
+        <div class="kicker">Допомога</div>
+        <h2>Часті питання</h2>
+        <details><summary>Застосунок показує чорний екран</summary><p>Зачекайте кілька секунд: застосунок сам спробує перезапуститись і покаже кнопку «Перезапустити». Якщо це не допомогло, закрийте його повністю та відкрийте знову. Потім у розділі «Опції» натисніть «Оновити додаток і базу даних».</p></details>
+        <details><summary>Не бачу нових функцій після оновлення</summary><p>Закрийте застосунок свайпом і відкрийте знову: нова версія завантажується при запуску. Якщо не змінилось, «Опції» → «Оновити додаток і базу даних».</p></details>
+        <details><summary>Не можу встановити застосунок на iPhone</summary><p>Відкрийте посилання саме в Safari. У Chrome та браузері Telegram iPhone не дозволяє додавати іконку на екран.</p></details>
+        <details><summary>Пошук нічого не знаходить</summary><p>Спробуйте коротший запит або іншу мову назви. Якщо база не завантажилась, перевірте інтернет: статус «Готовий до роботи» вгорі має бути зеленим.</p></details>
+        <details><summary>Мене викинуло з акаунта</summary><p>Увійдіть знову за логіном і паролем або через Telegram-бота. Якщо доступ закрито, зверніться до керівника: його могли вимкнути після виходу з робочої групи.</p></details>
+        <details><summary>Телефон працює повільно</summary><p>Вимкніть «Візуальні ефекти» в «Опціях». Адміністратор також може один раз натиснути «⚡ Прискорити застосунок» у таблиці.</p></details>
+      </section>
+    </main>
+  </div>
+
+  <footer>SkillHUB Assistant + Academy · Харківський регіон. Скріншоти зроблено на демонстраційних даних, імена та суми в них умовні.</footer>
+</div>
+
+<button class="top" id="top" aria-label="Нагору" title="Нагору">↑</button>
+<div class="lb" id="lb" hidden><img id="lbi" alt=""></div>
+
+<script>
+(function(){
+  var ids=['start','install','login','features','search','reserves','skillhub','rating','academy','options','whatsnew','bot','admin','faq'];
+  var names={start:'Старт',install:'Встановлення',login:'Вхід',features:'Навігація',search:'Пошук',reserves:'Резерви',skillhub:'SkillHUB',rating:'Рейтинг',academy:'Академія',options:'Опції',whatsnew:'Що нового',bot:'Бот',admin:'Адміну',faq:'FAQ'};
+  var chips=document.getElementById('chips');
+  ids.forEach(function(id){var a=document.createElement('a');a.className='chip';a.href='#'+id;a.textContent=names[id];chips.appendChild(a)});
+  var links=[].slice.call(document.querySelectorAll('#toc a,#chips a'));
+  function spy(){
+    var cur=ids[0],y=window.scrollY+120;
+    ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=id});
+    links.forEach(function(a){var on=a.getAttribute('href')==='#'+cur;a.classList.toggle('on',on);if(on&&a.classList.contains('chip')){var c=a.parentNode;c.scrollLeft=a.offsetLeft-20}});
+    document.getElementById('top').classList.toggle('show',window.scrollY>900);
+  }
+  window.addEventListener('scroll',spy,{passive:true});spy();
+  document.getElementById('top').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+  // вкладки iPhone / Android
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach(function(t){t.addEventListener('click',function(){pick(t)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(tabs.indexOf(t)+1)%tabs.length];pick(n);n.focus()}})});
+  try{if(/android/i.test(navigator.userAgent))pick(document.getElementById('t-and'))}catch(e){}
+  // збільшення скріншотів
+  var lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+  document.addEventListener('click',function(e){
+    var im=e.target.closest&&e.target.closest('.phone img');
+    if(im&&!im.closest('.hero-shots')){lbi.src=im.src;lbi.alt=im.alt;lb.hidden=false}
+    else if(e.target.closest&&e.target.closest('#lb')){lb.hidden=true}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.hidden=true});
+})();
+</script>
+
+</body></html>
